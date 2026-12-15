@@ -143,7 +143,7 @@ function MatchSection({ accent, email }) {
         <div className="rounded-[24px] p-7 md:p-12" style={{ background: 'var(--surface)', border: '1px solid var(--line)' }}>
           <div className="grid lg:grid-cols-[1fr_1.15fr] gap-10 lg:gap-14 items-start">
             <div>
-              <div className="kicker mb-5" style={{ color: accent }}>For recruiters</div>
+              
               <div className="r-mask">
                 <h2 className="r-inner serif font-[350] text-[var(--text)]" style={{ fontSize: 'clamp(36px, 4.6vw, 58px)', lineHeight: 1.05, letterSpacing: '-0.02em' }}>
                   Paste the job, <em className="italic" style={{ color: accent }}>get the match.</em>
@@ -151,12 +151,9 @@ function MatchSection({ accent, email }) {
               </div>
               <window.Reveal delay={100}>
                 <p className="mt-5 text-[17px] leading-relaxed text-[var(--muted)] max-w-md">
-                  Drop in a job posting and see which of my skills and projects fit it, with a proof link for each one. It also shows what the posting asks for that I haven't shown here yet.
+                  Paste a job posting to see which of my skills and projects match it, with links to where I used each one.
                 </p>
-                <p className="mt-4 text-[13px] text-[var(--muted)] flex items-center gap-2">
-                  <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full" style={{ background: accent }} />
-                  Runs in your browser. Nothing you paste is sent anywhere.
-                </p>
+
               </window.Reveal>
             </div>
 
@@ -256,7 +253,6 @@ function MatchSection({ accent, email }) {
                           <div className="flex flex-wrap gap-2">
                             {res.gaps.map((g) => <span key={g} className="text-[13px] px-3 py-1 rounded-full text-[var(--muted)]" style={{ border: '1px dashed var(--line-strong)' }}>{g}</span>)}
                           </div>
-                          <p className="mt-3 text-[13px] text-[var(--muted)]">Ask me about these. I pick up new tools fast.</p>
                         </div>
                       )}
 

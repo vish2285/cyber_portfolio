@@ -38,45 +38,6 @@ function SiteHeader({ name, last }) {
   );
 }
 
-// ---- Hand-drawn underline that writes itself under a word ----
-function Scribble({ children, accent }) {
-  return (
-    <span className="relative inline-block whitespace-nowrap">
-      <style>{`@keyframes drawin { to { stroke-dashoffset: 0; } }`}</style>
-      <span className="relative z-10 italic" style={{ color: accent }}>{children}</span>
-      <svg aria-hidden="true" viewBox="0 0 200 24" preserveAspectRatio="none" className="absolute left-[-2%] w-[104%] h-[0.32em] bottom-[-0.06em]">
-        <path d="M3 16 C 40 6, 80 20, 120 10 S 180 8, 197 14" fill="none" stroke={accent} strokeWidth="3.2" strokeLinecap="round"
-          style={{ strokeDasharray: 240, strokeDashoffset: 240, animation: 'drawin 1.1s var(--ease) 1.2s forwards' }} />
-      </svg>
-    </span>
-  );
-}
-
-// ---- "Right now" strip: what I'm building, studying, and looking for ----
-const NOW = [
-  { k: 'Building', v: 'LabLink, a search tool that matches UC Davis students to research labs', href: 'https://github.com/vish2285/LabLink' },
-  { k: 'Studying for', v: 'CompTIA Security+ and TryHackMe SOC Level 1', href: '#skills-anchor' },
-  { k: 'Looking for', v: 'Summer 2027 internships in security or software engineering', href: '#contact-anchor' },
-];
-
-function NowStrip({ accent }) {
-  return (
-    <div className="fade-in mt-16 md:mt-20 grid md:grid-cols-3 gap-3" style={{ animationDelay: '1.1s' }}>
-      {NOW.map((n) => (
-        <a key={n.k} href={n.href} target={n.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer"
-          className="now-card group block rounded-[16px] p-5 md:p-6" style={{ background: 'var(--surface)', border: '1px solid var(--line)' }}>
-          <div className="flex items-center justify-between">
-            <span className="kicker" style={{ color: accent }}>{n.k}</span>
-            <span aria-hidden="true" className="text-[var(--muted)] transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--text)]">↗</span>
-          </div>
-          <p className="mt-3 text-[16px] leading-snug text-[var(--text)]">{n.v}</p>
-        </a>
-      ))}
-      <style>{`.now-card { transition: border-color .4s ease, transform .5s var(--ease); } .now-card:hover { border-color: ${hexA(accent, 0.4)} !important; transform: translateY(-3px); }`}</style>
-    </div>
-  );
-}
-
 // ---- Full-bleed painted landscape band with parallax + wipe-in ----
 function ImageBand({ src, alt, height = 'clamp(260px, 38vw, 560px)' }) {
   return (
@@ -89,7 +50,6 @@ function ImageBand({ src, alt, height = 'clamp(260px, 38vw, 560px)' }) {
 
 // ---- Landing / hero ----
 function Landing({ tweaks }) {
-  const accent = tweaks.accent;
   const name = tweaks.name || 'Vishwas';
   const last = tweaks.last || 'Patel';
 
@@ -97,51 +57,25 @@ function Landing({ tweaks }) {
     <>
       <SiteHeader name={name} last={last} />
 
-      <section id="hero-anchor" className="relative overflow-hidden" style={{ background: 'var(--bg)' }}>
-        {/* fine grid paper */}
-        <div aria-hidden="true" className="absolute inset-0 pointer-events-none fade-in" style={{
-          backgroundImage: 'linear-gradient(rgba(236,233,224,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(236,233,224,0.035) 1px, transparent 1px)',
-          backgroundSize: '48px 48px',
-          maskImage: 'radial-gradient(80% 70% at 60% 40%, #000 30%, transparent 80%)', WebkitMaskImage: 'radial-gradient(80% 70% at 60% 40%, #000 30%, transparent 80%)',
-          animationDelay: '0.2s' }} />
+      <section id="hero-anchor" className="relative overflow-hidden flex items-end" style={{ minHeight: 'max(640px, 100svh)', background: 'var(--bg)' }}>
+        <style>{`
+          @keyframes slowzoom { from { transform: scale(1.12); } to { transform: scale(1.02); } }
+          .hero-bg { animation: slowzoom 14s cubic-bezier(0.16,1,0.3,1) forwards; }
+          @media (prefers-reduced-motion: reduce) { .hero-bg { animation: none; transform: none; } }
+        `}</style>
+        <img src="img/davis-fields.jpg" alt="" aria-hidden="true" className="hero-bg absolute inset-0 w-full h-full object-cover" />
+        <div aria-hidden="true" className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(8,8,10,0.55) 0%, rgba(8,8,10,0.15) 35%, rgba(8,8,10,0.55) 70%, #08080A 100%)' }} />
+        <div aria-hidden="true" className="absolute inset-0" style={{ background: 'linear-gradient(90deg, rgba(8,8,10,0.6) 0%, rgba(8,8,10,0) 65%)' }} />
 
-        <div className="relative max-w-6xl mx-auto px-6 md:px-10 pt-[130px] md:pt-[150px] pb-10">
-          <div>
-            <div className="max-w-[880px]">
-              <div className="fade-in flex items-center gap-3 mb-8" style={{ animationDelay: '0.1s' }}>
-                <span className="relative flex w-2.5 h-2.5">
-                  <span className="absolute inset-0 rounded-full animate-ping" style={{ background: hexA(accent, 0.5) }} />
-                  <span className="relative w-2.5 h-2.5 rounded-full" style={{ background: accent }} />
-                </span>
-                <span className="text-[14px] text-[var(--muted)]">Open to Summer 2027 internships · Security & software</span>
-              </div>
-
-              <h1 className="serif font-[350] text-[var(--text)]" style={{ fontSize: 'clamp(48px, 7.6vw, 112px)', lineHeight: 0.98, letterSpacing: '-0.03em' }}>
-                <span className="rise block" style={{ animationDelay: '0.15s' }}>I build systems.</span>
-                <span className="rise block" style={{ animationDelay: '0.3s' }}>Then I try to</span>
-                <span className="rise block" style={{ animationDelay: '0.45s' }}><Scribble accent={accent}>break</Scribble> them.</span>
-              </h1>
-
-              <p className="fade-in mt-8 max-w-[520px] text-[17px] md:text-[19px] leading-relaxed text-[var(--muted)]" style={{ animationDelay: '0.8s' }}>
-                I'm Vish, a Computer Science senior at UC Davis working where software meets security: auth, data pipelines, and the tools people rely on every day.
-              </p>
-
-              <div className="fade-in mt-9 flex flex-wrap items-center gap-3" style={{ animationDelay: '0.95s' }}>
-                <a href="#work-anchor" className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-[15px] font-semibold text-[#08080A] transition-transform duration-300 hover:-translate-y-0.5" style={{ background: accent }}>
-                  View my work <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-y-0.5">↓</span>
-                </a>
-                <a href="#match-anchor" className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-[15px] text-[var(--text)] transition-colors hover:border-[var(--text)]" style={{ border: '1px solid var(--line-strong)' }}>
-                  Hiring? Match me to your job
-                </a>
-              </div>
-            </div>
-
-          </div>
-
-          <NowStrip accent={accent} />
+        <div className="relative w-full max-w-6xl mx-auto px-6 md:px-10 pb-20 md:pb-28">
+          <h1 className="rise serif font-[350] text-[var(--text)] max-w-[15ch]" style={{ fontSize: 'clamp(44px, 6.6vw, 96px)', lineHeight: 1.04, letterSpacing: '-0.025em', animationDelay: '0.2s' }}>
+            Hi, I'm Vish.
+          </h1>
+          <p className="fade-in mt-5 max-w-[560px] text-[19px] md:text-[22px] leading-snug text-[rgba(236,233,224,0.85)]" style={{ animationDelay: '0.6s' }}>
+            I study computer science at UC Davis and I'm working toward a career in security.
+          </p>
         </div>
       </section>
-
     </>
   );
 }

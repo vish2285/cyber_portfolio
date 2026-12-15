@@ -77,7 +77,6 @@ function FinLitArt({ accent }) {
         <span aria-hidden="true">✓</span> JWT verified locally
       </div>
       <div className="serif text-[#08080A]" style={{ fontSize: 'clamp(52px, 6vw, 80px)', letterSpacing: '-0.035em', lineHeight: 0.9 }}>FinLit</div>
-      <div className="mt-2 text-[13px] font-medium text-[rgba(8,8,10,0.75)]">Money basics, minus the network roundtrip.</div>
     </div>
   );
 }
@@ -116,17 +115,21 @@ function SacramentoArt({ accent }) {
 
 // ============================ WORK ============================
 const PROJECTS = [
-  { kicker: 'LabLink', title: 'Matching Students to the Right Research Lab',
-    desc: 'A search tool that ranks UC Davis faculty research for each student, blending BM25, semantic embeddings, skill overlap, and how recent their papers are.',
+  { kicker: 'LabLink', title: 'Helping Students Find a Research Lab',
+    why: "On my first day at UC Davis, someone asked a room full of us if we knew how to get into research or reach out to professors. Nobody raised their hand. I told my co-founder we should build something for that, and we built LabLink together.",
+    desc: 'It ranks UC Davis faculty by how well their research fits you, using your interests, your skills, and how recent their papers are.',
     stack: 'TypeScript · React · FastAPI · Postgres', github: 'https://github.com/vish2285/LabLink', Art: LabLinkArt },
-  { kicker: 'City of Sacramento', title: 'Turning Spreadsheets into 1,000+ Reports',
-    desc: 'A Python pipeline that reads city spreadsheet data, catches missing fields and formatting issues, and generates finished PDF reports, cutting manual review time.',
+  { kicker: 'City of Sacramento', title: 'Turning Spreadsheets into Reports, Automatically',
+    why: 'At my internship, we had Excel sheets that had to be turned into PDF reports by hand. It was slow and easy to mess up, so I used what I learned in CS to automate it.',
+    desc: 'A Python pipeline that reads the spreadsheets, catches missing fields, and builds the PDFs. It has made over 1,000 reports.',
     stack: 'Python · pandas · openpyxl · ReportLab', Art: SacramentoArt },
-  { kicker: 'FinLit', title: 'Financial Literacy with Fast, Secure Auth',
-    desc: 'A financial literacy app whose backend validates Clerk JWTs locally with the signing key, so there is no network roundtrip on each request.',
+  { kicker: 'FinLit', title: 'Learning Finance by Building an App',
+    why: "I didn't know much about money and I wanted to learn. Building an app about it was the best way for me to actually understand it.",
+    desc: 'A financial literacy app. The backend checks logins locally, so each request skips an extra network call.',
     stack: 'JavaScript · Python · FastAPI · Clerk', github: 'https://github.com/vish2285/FinLit', live: 'https://finlit-ten.vercel.app', Art: FinLitArt },
-  { kicker: 'xpenza', title: 'A Personal Finance Dashboard That Stays Out of the Way',
-    desc: 'A clean dashboard for seeing where money goes, with category breakdowns and month-over-month trends. Built because every other one annoyed me.',
+  { kicker: 'xpenza', title: 'Keeping Track of My Own Paychecks',
+    why: 'Once I started working and getting paid, I wanted to see where my money was going. Every tracker I tried felt cluttered, so I made my own.',
+    desc: 'It shows my spending by category and how it changes month to month.',
     stack: 'Next.js · Tailwind · Postgres · Vercel', github: 'https://github.com/vish2285/xpenza--', live: 'https://xpenza.vercel.app', Art: XpenzaArt },
 ];
 
@@ -140,7 +143,8 @@ function ProjectCard({ p, accent }) {
         <h3 className="serif font-[400] mt-3 text-[var(--text)]" style={{ fontSize: 'clamp(24px, 2.3vw, 30px)', lineHeight: 1.12, letterSpacing: '-0.012em' }}>
           {href ? <a href={href} target="_blank" rel="noopener noreferrer" className="pcard-link">{p.title}</a> : p.title}
         </h3>
-        <p className="mt-3 text-[15.5px] leading-relaxed text-[var(--muted)]">{p.desc}</p>
+        <p className="mt-4 text-[16px] leading-relaxed text-[var(--text)]">{p.why}</p>
+        <p className="mt-3 text-[15px] leading-relaxed text-[var(--muted)]">{p.desc}</p>
         <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
           <span className="text-[13px] text-[var(--muted)]">{p.stack}</span>
           {p.live && <a href={p.live} target="_blank" rel="noopener noreferrer" className="relative z-10 text-[13px] font-semibold u-link" style={{ color: accent }}>Live site ↗</a>}
@@ -167,7 +171,7 @@ function WorkSection({ accent }) {
       `}</style>
       <div className="max-w-6xl mx-auto">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <Heading sub="Four projects, each with the code or the results to back it up.">Selected <em className="italic" style={{ color: accent }}>work</em></Heading>
+          <Heading>Projects</Heading>
           <Reveal className="mb-12 md:mb-16">
             <a href={GITHUB} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-[14px] text-[var(--text)] transition-colors hover:border-[var(--text)]" style={{ border: '1px solid var(--line-strong)' }}>
               <I.github size={15} /> All repos on GitHub
@@ -195,7 +199,7 @@ function HowIWork({ accent }) {
         <Reveal><div className="kicker mb-6" style={{ color: accent }}>How I work</div></Reveal>
         <Reveal delay={80}>
           <p className="serif font-[350] text-[var(--text)] max-w-[30ch] md:max-w-[34ch]" style={{ fontSize: 'clamp(28px, 3.6vw, 46px)', lineHeight: 1.22, letterSpacing: '-0.012em' }}>
-            I like code that's small, fast, and hard to break. Most of what I build sits where software meets security, so I build it, then I try to <em className="italic" style={{ color: accent }}>break it</em>, because that's how you find out if it holds.
+            I learn best by building. When I see a problem, like a slow process at work or a question nobody in the room could answer, I try to make something that fixes it.
           </p>
         </Reveal>
         <Reveal delay={160}>
@@ -221,13 +225,13 @@ function AboutSection({ accent }) {
           <Heading>About me</Heading>
           <Reveal>
             <p className="serif text-[var(--text)] font-[350]" style={{ fontSize: 'clamp(22px, 2.3vw, 28px)', lineHeight: 1.38 }}>
-              Most of what I work on lives at the edge of AI and security. The fun stuff. The parts that break in interesting ways.
+              I'm a computer science student at UC Davis, with minors in economics and neuroscience.
             </p>
           </Reveal>
           <Reveal delay={100}>
             <div className="mt-7 space-y-5 text-[var(--muted)] leading-relaxed text-[17px]">
-              <p>Lately that means auth pipelines, anomaly detection across large logs, and research tooling that actually helps students. I like code that is fast, small, and hard to break.</p>
-              <p>When I'm not shipping, I work on the CS Tutoring Club platform at Davis. The best way to learn something is to explain it to someone else.</p>
+              <p>Outside of class I worked as a full-stack developer for the CS Tutoring Club, and I build my own projects. Most of them started because I ran into a problem myself.</p>
+              <p>Right now I'm studying for Security+ because I want to work in security.</p>
             </div>
           </Reveal>
         </div>
@@ -248,7 +252,7 @@ function AboutSection({ accent }) {
 
 // ============================ EXPERIENCE ============================
 const TIMELINE = [
-  { title: 'Full-Stack Software Engineer', org: 'CS Tutoring Club, UC Davis', period: 'Sep 2025 – Now', type: 'Work',
+  { title: 'Full-Stack Developer', org: 'CS Tutoring Club, UC Davis', period: 'Sep 2025 – Dec 2026', type: 'Work',
     points: [
       'Enhanced a full-stack Next.js app serving 1,000+ active users, improving speed, usability, and access to tutoring resources.',
       'Optimized performance by 40% through frontend updates, infrastructure improvements, and cleaner application logic.',
@@ -283,7 +287,7 @@ function ExperienceSection({ accent }) {
   return (
     <section id="experience-anchor" className="py-28 md:py-36 px-6 md:px-10">
       <div className="max-w-6xl mx-auto">
-        <Heading sub="Where I've worked, and what I did there.">My experience</Heading>
+        <Heading>Experience</Heading>
         <ol className="m-0 p-0 list-none" style={{ borderTop: '1px solid var(--line-strong)' }}>
           {TIMELINE.map((it, i) => (
             <Reveal key={i} delay={i * 50}>
@@ -348,7 +352,7 @@ function SchoolAndSkills({ accent }) {
           </Reveal>
         </div>
         <div>
-          <Heading>What I <em className="italic" style={{ color: accent }}>reach for</em></Heading>
+          <Heading>Skills</Heading>
           <div style={{ borderTop: '1px solid var(--line-strong)' }}>
             {SKILL_GROUPS.map((g, i) => (
               <Reveal key={g.cat} delay={i * 50}>
@@ -394,9 +398,9 @@ function ContactSection({ accent }) {
           <div aria-hidden="true" className="absolute inset-0" style={{ background: 'linear-gradient(120deg, rgba(16,16,19,0.96) 35%, rgba(16,16,19,0.6))' }} />
           <div className="relative grid lg:grid-cols-2 gap-12 lg:gap-16">
             <div>
-              <Heading>Let's build something <em className="italic" style={{ color: accent }}>worth securing.</em></Heading>
+              <Heading>Get in touch</Heading>
               <Reveal>
-                <p className="-mt-6 text-[var(--muted)] leading-relaxed max-w-md text-[17px]">Internship, a project idea, or you just want to trade notes on AI and security. My inbox is open.</p>
+                <p className="-mt-6 text-[var(--muted)] leading-relaxed max-w-md text-[17px]">Email is the best way to reach me.</p>
               </Reveal>
               <Reveal delay={80}>
                 <ul className="mt-8 p-0 list-none" style={{ borderTop: '1px solid var(--line)' }}>
@@ -462,7 +466,7 @@ function Footer({ accent, name, last }) {
       <div className="max-w-6xl mx-auto px-6 md:px-10 pt-14 pb-12 grid md:grid-cols-[1fr_auto] gap-10 items-end">
         <div>
           <p className="serif font-[350] text-[var(--text)] max-w-[18ch]" style={{ fontSize: 'clamp(30px, 3.6vw, 44px)', lineHeight: 1.1, letterSpacing: '-0.015em' }}>
-            Building things, then <em className="italic" style={{ color: accent }}>breaking</em> them on purpose.
+            {name || 'Vishwas'} {last || 'Patel'}
           </p>
           <div className="mt-5 text-[13px] text-[var(--muted)]">© {new Date().getFullYear()} {name || 'Vishwas'} {last || 'Patel'} · Davis, CA</div>
         </div>
