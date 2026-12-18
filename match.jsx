@@ -15,17 +15,20 @@ const P = {
   school: { label: 'UC Davis CS coursework', href: '#skills-anchor' },
   certs: { label: 'Security+ & SOC L1 (in progress)', href: '#skills-anchor' },
   github: { label: 'GitHub', href: 'https://github.com/vish2285' },
+  netexplain: { label: 'NetExplain repo', href: 'https://github.com/vish2285/NetExplain' },
+  strux: { label: 'Strux on Devpost', href: 'https://devpost.com/software/strux' },
+  struxVideo: { label: 'Strux demo', href: 'https://www.youtube.com/watch?v=ajaygOs2JIk' },
 };
 
 // status: 'shown' = used in real work/projects; 'learning' = in progress
 const SKILLS = [
-  { name: 'Python', terms: ['python'], used: 'Report automation pipeline, FastAPI backends', proof: [P.sac, P.finlit] },
-  { name: 'JavaScript', terms: ['javascript', 'es6', 'ecmascript'], used: 'FinLit, freelance sites, xpenza', proof: [P.finlit, P.xpenza] },
+  { name: 'Python', terms: ['python'], used: 'NetExplain, report automation pipeline, LabLink backend', proof: [P.netexplain, P.sac] },
+  { name: 'JavaScript', terms: ['javascript', 'es6', 'ecmascript'], used: 'Strux, freelance sites, xpenza', proof: [P.strux, P.xpenza] },
   { name: 'TypeScript', terms: ['typescript', 'ts'], used: 'LabLink front end', proof: [P.lablink] },
   { name: 'React', terms: ['react', 'react.js', 'reactjs'], used: 'LabLink, xpenza, 5+ client sites', proof: [P.lablink, P.freelance] },
   { name: 'Next.js', terms: ['next.js', 'nextjs', 'next js'], used: 'Tutoring platform for 1,000+ users, xpenza', proof: [P.tutor, P.xpenzaLive] },
-  { name: 'Node.js', terms: ['node', 'node.js', 'nodejs'], used: 'Full-stack JavaScript work', proof: [P.tutor] },
-  { name: 'FastAPI / REST APIs', terms: ['fastapi', 'rest', 'restful', 'api', 'apis', 'backend', 'back-end', 'back end'], used: 'LabLink and FinLit backends', proof: [P.lablink, P.finlit] },
+  { name: 'Node.js', terms: ['node', 'node.js', 'nodejs', 'express', 'express.js', 'websocket', 'websockets'], used: 'Strux backend (Node, Express, WebSockets)', proof: [P.strux, P.tutor] },
+  { name: 'FastAPI / REST APIs', terms: ['fastapi', 'rest', 'restful', 'api', 'apis', 'backend', 'back-end', 'back end'], used: 'LabLink and Strux backends', proof: [P.lablink, P.strux] },
   { name: 'SQL / Postgres', not: ['sql injection'], terms: ['sql', 'postgres', 'postgresql', 'database', 'databases', 'relational'], used: 'LabLink and xpenza data layers', proof: [P.lablink, P.xpenza] },
   { name: 'C / C++', terms: ['c++', 'cpp', 'c/c++'], used: 'UC Davis systems coursework', proof: [P.school] },
   { name: 'Bash / Linux', terms: ['bash', 'shell', 'linux', 'unix', 'command line', 'command-line'], used: 'Daily dev environment', proof: [P.school] },
@@ -34,16 +37,18 @@ const SKILLS = [
   { name: 'Full-stack development', terms: ['full stack', 'full-stack', 'fullstack', 'web application', 'web applications', 'web development'], used: 'Tutoring platform, LabLink, xpenza', proof: [P.tutor, P.lablink] },
   { name: 'Authentication (JWT / OAuth)', terms: ['jwt', 'oauth', 'oauth2', 'oauth 2.0', 'authentication', 'auth', 'sso', 'identity', 'iam', 'access control'], used: 'FinLit validates JWTs locally with the signing key', proof: [P.finlit] },
   { name: 'RBAC', terms: ['rbac', 'role-based access', 'role based access', 'authorization', 'least privilege'], used: 'Access rules in app backends', proof: [P.finlit] },
-  { name: 'Secure coding / OWASP', terms: ['owasp', 'secure coding', 'appsec', 'application security', 'input validation', 'xss', 'sql injection', 'csp', 'web security', 'vulnerabilit', 'secure development'], used: 'Input sanitization + CSP headers on client sites', proof: [P.freelance] },
+  { name: 'Secure coding / OWASP', terms: ['owasp', 'secure coding', 'appsec', 'application security', 'input validation', 'xss', 'sql injection', 'csp', 'web security', 'vulnerabilit', 'secure development'], used: 'Input sanitization + CSP on client sites; html.escape against XSS in NetExplain', proof: [P.netexplain, P.freelance] },
   { name: 'HTTPS / TLS', terms: ['https', 'tls', 'ssl', 'encryption', 'cryptography'], used: 'HTTPS enforcement on production sites', proof: [P.freelance] },
-  { name: 'Machine learning / search', terms: ['machine learning', 'ml', 'ai', 'nlp', 'embeddings', 'semantic search', 'information retrieval', 'ranking', 'recommendation', 'llm'], used: 'LabLink ranks with BM25 + sentence embeddings', proof: [P.lablink] },
+  { name: 'Machine learning / search', terms: ['machine learning', 'ml', 'ai', 'nlp', 'embeddings', 'ollama', 'local llm', 'semantic search', 'information retrieval', 'ranking', 'recommendation', 'llm'], used: 'LabLink ranks with BM25 + embeddings; NetExplain uses a local LLM (Ollama)', proof: [P.lablink, P.netexplain] },
   { name: 'Data automation / pandas', terms: ['pandas', 'data processing', 'automation', 'automate', 'etl', 'scripting', 'excel', 'spreadsheet', 'spreadsheets', 'data pipeline', 'pipelines', 'reporting'], used: '1,000+ PDF reports from spreadsheet data', proof: [P.sac] },
   { name: 'Performance optimization', terms: ['performance', 'optimization', 'optimize', 'lighthouse', 'scalab'], used: '40% faster tutoring platform, 90+ Lighthouse', proof: [P.tutor, P.freelance] },
   { name: 'Accessibility / SEO', terms: ['accessibility', 'a11y', 'wcag', 'seo'], used: '90+ Lighthouse accessibility & SEO scores', proof: [P.freelance] },
   { name: 'Debugging & production support', terms: ['debug', 'debugging', 'troubleshoot', 'troubleshooting', 'production', 'bug', 'bugs', 'on-call', 'reliability', 'uptime'], used: 'Fixed production bugs, 99%+ event uptime', proof: [P.tutor, P.baps] },
-  { name: 'IT support / networking', terms: ['networking', 'network', 'help desk', 'helpdesk', 'it support', 'technical support', 'hardware', 'tcp/ip', 'dns', 'dhcp', 'desktop support', 'av'], used: 'Ran AV/IT for 100+ person weekly events', proof: [P.baps] },
+  { name: 'IT support / networking', terms: ['networking', 'network', 'help desk', 'helpdesk', 'it support', 'technical support', 'hardware', 'tcp/ip', 'dns', 'dhcp', 'desktop support', 'av'], used: 'Ran AV/IT for 100+ person events; NetExplain maps devices and ports on my network', proof: [P.netexplain, P.baps] },
   { name: 'Documentation', terms: ['documentation', 'document', 'runbook', 'runbooks', 'technical writing', 'sop'], used: 'Runbooks and record-keeping docs', proof: [P.sac, P.baps] },
-  { name: 'Deployment (Vercel)', terms: ['vercel', 'deployment', 'deploy', 'ci/cd', 'cicd'], used: 'FinLit and xpenza are live', proof: [P.finlitLive, P.xpenzaLive] },
+  { name: 'Deployment (Vercel)', terms: ['vercel', 'deployment', 'deploy', 'ci/cd', 'cicd'], used: 'xpenza is live on Vercel', proof: [P.xpenzaLive] },
+  { name: 'Reliability testing / observability', terms: ['sentry', 'observability', 'chaos', 'site reliability', 'sre', 'load testing', 'stress testing', 'health check', 'latency', 'tracing'], used: 'Strux runs HTTP reliability tests and traces each one in Sentry', proof: [P.strux, P.struxVideo] },
+  { name: 'Network scanning (nmap)', terms: ['nmap', 'port scan', 'port scanning', 'network scanning', 'vulnerability scanning', 'vulnerability assessment', 'reconnaissance', 'recon', 'attack surface', 'open ports'], used: 'NetExplain scans my home network for devices and open ports', proof: [P.netexplain] },
   { name: 'Security operations (SOC / SIEM)', terms: ['soc', 'siem', 'security operations', 'incident response', 'threat', 'log analysis', 'blue team', 'detection', 'monitoring', 'security analyst'], used: 'TryHackMe SOC Level 1, in progress', proof: [P.certs], status: 'learning' },
   { name: 'Security+ fundamentals', terms: ['security+', 'comptia', 'security fundamentals', 'cybersecurity', 'information security', 'infosec'], used: 'CompTIA Security+ SY0-701, in progress', proof: [P.certs], status: 'learning' },
 ];
@@ -58,9 +63,10 @@ const NOT_YET = [
 ];
 
 const PROJECT_TAGS = [
+  { name: 'NetExplain', what: 'Home network scanner with local AI explanations', href: P.netexplain.href, skills: ['Python', 'Network scanning (nmap)', 'IT support / networking', 'Secure coding / OWASP', 'Machine learning / search', 'Bash / Linux', 'Security operations (SOC / SIEM)'] },
   { name: 'LabLink', what: 'Research matching for students', href: P.lablink.href, skills: ['TypeScript', 'React', 'FastAPI / REST APIs', 'SQL / Postgres', 'Machine learning / search', 'Full-stack development', 'Python'] },
   { name: 'Report automation pipeline', what: 'City of Sacramento', href: '#experience-anchor', skills: ['Python', 'Data automation / pandas', 'Debugging & production support', 'Documentation'] },
-  { name: 'FinLit', what: 'Financial literacy app with local JWT auth', href: P.finlit.href, skills: ['Authentication (JWT / OAuth)', 'RBAC', 'Python', 'JavaScript', 'FastAPI / REST APIs', 'Deployment (Vercel)'] },
+  { name: 'Strux', what: 'Top 8 at Daytona HackSprint SF', href: P.strux.href, skills: ['Node.js', 'React', 'JavaScript', 'HTML / CSS / Tailwind', 'Full-stack development', 'Reliability testing / observability', 'Performance optimization', 'FastAPI / REST APIs'] },
   { name: 'xpenza', what: 'Personal finance dashboard', href: P.xpenza.href, skills: ['Next.js', 'React', 'SQL / Postgres', 'HTML / CSS / Tailwind', 'Deployment (Vercel)', 'Full-stack development'] },
   { name: 'Tutoring platform', what: 'UC Davis CS Tutoring Club, 1,000+ users', href: '#experience-anchor', skills: ['Next.js', 'Full-stack development', 'Performance optimization', 'Debugging & production support', 'Node.js'] },
 ];

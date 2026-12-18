@@ -115,18 +115,22 @@ function SacramentoArt({ accent }) {
 
 // ============================ WORK ============================
 const PROJECTS = [
+  { kicker: 'Home network scanner', title: 'NetExplain', wide: true,
+    why: 'The first time I ran nmap I got a bunch of numbers like 49152/tcp and 5900/tcp and had no idea what they meant. I wanted a tool that tells me what is on my network and if I should worry about it.',
+    desc: 'It scans my home Wi-Fi with nmap, finds every device and its open ports, then a small AI model running on my laptop explains each port in plain English and rates the risk. None of the scan data leaves my computer.',
+    stack: 'Python · nmap · Ollama (llama3.2) · HTML', github: 'https://github.com/vish2285/NetExplain', img: 'img/netexplain.jpg', imgPos: 'left top', imgAlt: 'NetExplain report explaining open ports 53, 80 and 443 on a router, with device names blacked out', Art: SacramentoArt },
   { kicker: 'LabLink', title: 'Helping Students Find a Research Lab',
     why: "On my first day at UC Davis, someone asked a room full of us if we knew how to get into research or reach out to professors. Nobody raised their hand. I told my co-founder we should build something for that, and we built LabLink together.",
     desc: 'It ranks UC Davis faculty by how well their research fits you, using your interests, your skills, and how recent their papers are.',
-    stack: 'TypeScript · React · FastAPI · Postgres', github: 'https://github.com/vish2285/LabLink', Art: LabLinkArt },
+    stack: 'TypeScript · React · FastAPI · Postgres', github: 'https://github.com/vish2285/LabLink', img: 'img/lablink.jpg', imgAlt: 'LabLink Top Matches page showing ranked UC Davis professors with match scores', Art: LabLinkArt },
   { kicker: 'City of Sacramento', title: 'Turning Spreadsheets into Reports, Automatically',
     why: 'At my internship, we had Excel sheets that had to be turned into PDF reports by hand. It was slow and easy to mess up, so I used what I learned in CS to automate it.',
     desc: 'A Python pipeline that reads the spreadsheets, catches missing fields, and builds the PDFs. It has made over 1,000 reports.',
     stack: 'Python · pandas · openpyxl · ReportLab', Art: SacramentoArt },
-  { kicker: 'FinLit', title: 'Learning Finance by Building an App',
-    why: "I didn't know much about money and I wanted to learn. Building an app about it was the best way for me to actually understand it.",
-    desc: 'A financial literacy app. The backend checks logins locally, so each request skips an extra network call.',
-    stack: 'JavaScript · Python · FastAPI · Clerk', github: 'https://github.com/vish2285/FinLit', live: 'https://finlit-ten.vercel.app', Art: FinLitArt },
+  { kicker: 'Daytona HackSprint SF', title: 'Strux',
+    why: 'This was my first hackathon. Four of us went to the Daytona HackSprint in San Francisco and had one day to build something. We switched ideas halfway through and still finished in the top 8 out of about 80 people.',
+    desc: 'Strux checks how reliable a website is. You paste a URL and it runs real HTTP tests, like response time, load, and error handling, then streams the results live into a health report tied to Sentry.',
+    stack: 'Node.js · Express · React · Tailwind · WebSockets · Sentry', github: 'https://devpost.com/software/strux', live: 'https://www.youtube.com/watch?v=ajaygOs2JIk', liveLabel: 'Demo video ↗', img: 'img/strux.jpg', imgPos: 'center top', imgAlt: 'Strux running a 90-second health check on a website, with live test cards for response time and load', Art: FinLitArt },
   { kicker: 'xpenza', title: 'Keeping Track of My Own Paychecks',
     why: 'Once I started working and getting paid, I wanted to see where my money was going. Every tracker I tried felt cluttered, so I made my own.',
     desc: 'It shows my spending by category and how it changes month to month.',
@@ -137,7 +141,7 @@ function ProjectCard({ p, accent }) {
   const href = p.github || p.live;
   const Art = p.Art;
   return (
-    <article className="pcard group relative flex flex-col h-full rounded-[18px] overflow-hidden" style={{ background: 'var(--surface)', border: '1px solid var(--line)' }}>
+    <article className={`pcard group relative flex flex-col h-full rounded-[18px] overflow-hidden ${p.wide ? 'md:flex-row' : ''}`} style={{ background: 'var(--surface)', border: '1px solid var(--line)' }}>
       <div className="p-7 md:p-8 flex-1">
         <div className="kicker" style={{ color: accent }}>{p.kicker}</div>
         <h3 className="serif font-[400] mt-3 text-[var(--text)]" style={{ fontSize: 'clamp(24px, 2.3vw, 30px)', lineHeight: 1.12, letterSpacing: '-0.012em' }}>
@@ -147,11 +151,11 @@ function ProjectCard({ p, accent }) {
         <p className="mt-3 text-[15px] leading-relaxed text-[var(--muted)]">{p.desc}</p>
         <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
           <span className="text-[13px] text-[var(--muted)]">{p.stack}</span>
-          {p.live && <a href={p.live} target="_blank" rel="noopener noreferrer" className="relative z-10 text-[13px] font-semibold u-link" style={{ color: accent }}>Live site ↗</a>}
+          {p.live && <a href={p.live} target="_blank" rel="noopener noreferrer" className="relative z-10 text-[13px] font-semibold u-link" style={{ color: accent }}>{p.liveLabel || 'Live site ↗'}</a>}
         </div>
       </div>
-      <div className="pcard-media relative h-[230px] md:h-[250px] overflow-hidden" style={{ borderTop: '1px solid var(--line)' }}>
-        <div className="pcard-zoom absolute inset-0"><Art accent={accent} /></div>
+      <div className={`pcard-media relative overflow-hidden ${p.wide ? 'h-[240px] md:h-auto md:w-[48%] md:shrink-0 md:border-l md:border-t-0' : 'h-[230px] md:h-[250px]'}`} style={{ borderTop: '1px solid var(--line)', borderColor: 'var(--line)' }}>
+        <div className="pcard-zoom absolute inset-0">{p.img ? <img src={p.img} alt={p.imgAlt} className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: p.imgPos || 'top' }} /> : <Art accent={accent} />}</div>
       </div>
     </article>
   );
@@ -180,7 +184,7 @@ function WorkSection({ accent }) {
         </div>
         <div className="grid md:grid-cols-2 gap-6 md:gap-7">
           {PROJECTS.map((p, i) => (
-            <Reveal key={p.kicker} delay={(i % 2) * 110} className="h-full">
+            <Reveal key={p.kicker} delay={(i % 2) * 110} className={`h-full ${p.wide ? 'md:col-span-2' : ''}`}>
               <ProjectCard p={p} accent={accent} />
             </Reveal>
           ))}
